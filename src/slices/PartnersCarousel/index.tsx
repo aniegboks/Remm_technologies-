@@ -2,17 +2,16 @@
 
 import { FC } from "react";
 import { Content } from "@prismicio/client";
-import { SliceComponentProps } from "@prismicio/react";
+import { SliceComponentProps, PrismicRichText } from "@prismicio/react";
 import { PrismicNextImage } from "@prismicio/next";
-import { PrismicRichText } from "@prismicio/react";
 import { motion } from "framer-motion";
 
-export type PartnersCarouselProps = SliceComponentProps<Content.PartnersCarouselSlice>;
+export type PartnersCarouselProps =
+  SliceComponentProps<Content.PartnersCarouselSlice>;
 
 const PartnersCarousel: FC<PartnersCarouselProps> = ({ slice }) => {
   const items = slice.primary.partners_carousel;
 
-  // Split items for two rows
   const firstRow = items.slice(0, Math.ceil(items.length / 2));
   const secondRow = items.slice(Math.ceil(items.length / 2));
 
@@ -20,14 +19,16 @@ const PartnersCarousel: FC<PartnersCarouselProps> = ({ slice }) => {
     <section className="py-24 bg-white overflow-hidden border-y border-neutral-100">
       <div className="flex flex-col gap-16">
 
-        {/* Centered Minimalist Label */}
-        <div className="flex flex-col items-center text-center px-6">
+        {/* Centered Heading */}
+        <div className="flex flex-col items-center text-center px-6 gap-4">
+          <div className="w-8 h-[1px] bg-neutral-300" />
 
-          {/* Optional: Add a tiny divider for extra detail */}
-          <div className="w-8 h-[1px] bg-neutral-200 mt-4" />
+          <div className="text-neutral-500 text-sm md:text-base font-body font-medium tracking-wide">
+            <PrismicRichText field={slice.primary.heading} />
+          </div>
         </div>
 
-        {/* The Marquee Container with edge fading mask */}
+        {/* Marquee Container */}
         <div className="flex flex-col gap-10 relative [mask-image:linear-gradient(to_right,transparent,white_20%,white_80%,transparent)]">
 
           {/* ROW 1: RIGHT TO LEFT */}
@@ -77,7 +78,6 @@ const PartnersCarousel: FC<PartnersCarouselProps> = ({ slice }) => {
   );
 };
 
-// Reusable Sub-component
 const PartnerCard = ({ item }: { item: any }) => (
   <div className="flex items-center gap-6 flex-shrink-0 group cursor-default">
     <div className="w-10 h-10 relative grayscale opacity-30 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700">

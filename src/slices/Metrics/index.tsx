@@ -12,15 +12,14 @@ export type MetricProps = SliceComponentProps<Content.ContentSlice>;
 const Metric: FC<MetricProps> = ({ slice }) => {
   const [isLoading, setIsLoading] = useState(true);
 
-  // High-performance loading simulation
   useEffect(() => {
-    const timer = setInterval(() => {
+    const timer = setTimeout(() => {
       setIsLoading(false);
     }, 400);
-    return () => clearInterval(timer);
+
+    return () => clearTimeout(timer);
   }, []);
 
-  // Map images and text fields from Prismic repeatable zone
   const carouselImages = (slice.primary.gallery_img ?? [])
     .filter((item) => Boolean(item.gal_img?.url))
     .map((item, index) => ({
@@ -35,22 +34,17 @@ const Metric: FC<MetricProps> = ({ slice }) => {
     }));
 
   return (
-    <section className="relative w-full h-[45vh] bg-[#f8f9fa] overflow-hidden">
-
-      {/* FULL-WIDTH HARDWARE CAROUSEL FRAME (~60vh height, zero horizontal margins) */}
+    <section className="relative w-full h-[45vh] bg-[#f8f9fa] overflow-visible">
       <motion.div
         initial={{ opacity: 0 }}
         animate={!isLoading ? { opacity: 1 } : {}}
         transition={{ duration: 0.8, ease: "easeInOut" }}
-        className="relative w-full h-full"
+        className="relative w-full h-full overflow-visible"
       >
-        <div className="w-full h-full bg-white">
-          <div className="relative overflow-hidden w-full h-full">
-            {!isLoading && <Carousel images={carouselImages} />}
-          </div>
+        <div className="relative w-full h-full bg-white overflow-visible">
+          {!isLoading && <Carousel images={carouselImages} />}
         </div>
       </motion.div>
-
     </section>
   );
 };

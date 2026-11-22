@@ -2120,6 +2120,16 @@ export interface PartnersCarouselSliceDefaultPrimaryPartnersCarouselItem {
  */
 export interface PartnersCarouselSliceDefaultPrimary {
 	/**
+	 * Heading field in *PartnersCarousel → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: partners_carousel.default.primary.heading
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	heading: prismic.RichTextField;
+	
+	/**
 	 * partners carousel field in *PartnersCarousel → Default → Primary*
 	 *
 	 * - **Field Type**: Group
