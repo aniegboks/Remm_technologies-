@@ -6,7 +6,6 @@ import { createClient, repositoryName } from "@/prismicio";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
 import { PrismicPreview } from "@prismicio/next";
-import { ReactLenis } from "@/utils/lenis";
 import { Analytics } from "@vercel/analytics/next";
 import { ChatLoader } from "@/components/ui/chat_loader.";
 
@@ -57,20 +56,18 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return (
-    <html lang="en" love-deals="879BC0364EB9EBEE3DBE71B15E175613">
-      <ReactLenis root>
-        <body
-          className={`${jost.variable} ${montserrat.variable} antialiased bg-white text-black`}
-        >
-          <Header />
-          <ChatLoader />
-          <main>{children}</main>
-          <Footer />
-          <PrismicPreview repositoryName={repositoryName} />
-          <Analytics />
-        </body>
-      </ReactLenis>
-    </html>
-  );
+ return (
+  <html lang="en" love-deals="879BC0364EB9EBEE3DBE71B15E175613">
+    <body
+      className={`${jost.variable} ${montserrat.variable} antialiased bg-white text-black`}
+    >
+      <Header />
+      <ChatLoader />
+      <main>{children}</main>
+      <Footer />
+      <PrismicPreview repositoryName={repositoryName} />
+      <Analytics />
+    </body>
+  </html>
+);
 }
