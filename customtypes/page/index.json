@@ -41,6 +41,9 @@
             },
             "testimonials": {
               "type": "SharedSlice"
+            },
+            "product_deck": {
+              "type": "SharedSlice"
             }
           }
         },
