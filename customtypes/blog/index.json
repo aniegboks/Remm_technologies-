@@ -11,9 +11,6 @@
             },
             "hero": {
               "type": "SharedSlice"
-            },
-            "blog_preview_card": {
-              "type": "SharedSlice"
             }
           }
         },

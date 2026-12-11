@@ -15,15 +15,6 @@
             "cta": {
               "type": "SharedSlice"
             },
-            "blog_preview_card": {
-              "type": "SharedSlice"
-            },
-            "blog_post": {
-              "type": "SharedSlice"
-            },
-            "partners_content": {
-              "type": "SharedSlice"
-            },
             "content": {
               "type": "SharedSlice"
             },

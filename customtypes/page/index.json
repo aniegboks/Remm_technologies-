@@ -12,9 +12,6 @@
       "slices": {
         "config": {
           "choices": {
-            "partners_content": {
-              "type": "SharedSlice"
-            },
             "partners_carousel": {
               "type": "SharedSlice"
             },

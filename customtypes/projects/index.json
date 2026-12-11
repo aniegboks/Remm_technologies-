@@ -6,9 +6,6 @@
       "slices": {
         "config": {
           "choices": {
-            "client_carousel": {
-              "type": "SharedSlice"
-            },
             "properties": {
               "type": "SharedSlice"
             },
