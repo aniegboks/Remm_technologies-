@@ -99,7 +99,7 @@ const Gallery = ({ slice }: GalleryProps) => {
 
 						return (
 							<button
-								key={image.url}
+								key={image.url ?? index}
 								type="button"
 								onClick={() => setSelectedIndex(index)}
 								aria-label={`Preview gallery image ${index + 1}`}
@@ -109,10 +109,14 @@ const Gallery = ({ slice }: GalleryProps) => {
 									field={image}
 									fill
 									sizes="(max-width: 768px) 50vw, 65vw"
-									className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+									className={`object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] ${index === 0
+											? "object-[center_15%]"
+											: "object-center"
+										}`}
 									alt=""
 								/>
 
+								{/* Hover Overlay */}
 								<span className="absolute inset-0 flex items-center justify-center bg-black/0 opacity-0 transition-all duration-300 group-hover:bg-black/15 group-hover:opacity-100">
 									<span className="flex h-11 w-11 items-center justify-center rounded-full bg-white/90 text-[#171717] shadow-sm">
 										<svg

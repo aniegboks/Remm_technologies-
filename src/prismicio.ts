@@ -18,14 +18,12 @@ export const repositoryName =
  */
 // TODO: Update the routes array to match your project's route structure.
 const routes: Route[] = [
-  // Examples:
   { type: "home_page", path: "/" },
   { type: "page", path: "/:uid" },
   { type: "content", path: "/services/:uid" },
   { type: "content", path: "/partners/:uid" },
   { type: "content", path: "/blog/:uid" },
-
-
+  { type: "product_deck", path: "/product-deck/:uid" },
 ];
 
 /**

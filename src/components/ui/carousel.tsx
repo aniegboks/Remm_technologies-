@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import Link from "next/link";
+import { PrismicNextLink } from "@prismicio/next";
+import type { LinkField } from "@prismicio/client";
 import { ChevronLeft, ChevronRight, ArrowUpRight } from "lucide-react";
 
 type CarouselImage = {
@@ -11,8 +12,8 @@ type CarouselImage = {
   title?: string;
   description?: string;
   ctaLabel?: string;
-  ctaLink?: string;
-};
+  ctaLink?: LinkField;
+};;
 
 interface CarouselProps {
   images: CarouselImage[];
@@ -168,13 +169,13 @@ export default function Carousel({
                   animate={{ y: 0, opacity: 1 }}
                   transition={{ delay: 0.4, duration: 0.4, ease: "easeOut" }}
                 >
-                  <Link
-                    href={activeImage.ctaLink}
+                  <PrismicNextLink
+                    field={activeImage.ctaLink}
                     className="group/btn inline-flex items-center gap-2 rounded-full bg-[#ed3237] px-7 py-3.5 text-sm font-semibold text-white transition-all duration-200 hover:bg-[#d12930] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                   >
                     <span>{activeImage.ctaLabel?.trim() || "Learn More"}</span>
                     <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
-                  </Link>
+                  </PrismicNextLink>
                 </motion.div>
               )}
             </div>

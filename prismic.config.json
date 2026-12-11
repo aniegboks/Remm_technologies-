@@ -37,6 +37,10 @@
       "path": "/:uid"
     },
     {
+      "type": "product_deck",
+      "path": "/product-deck/:uid"
+    },
+    {
       "type": "projects",
       "path": "/projects"
     },

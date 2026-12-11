@@ -46,7 +46,7 @@ type ContentRelationshipFieldWithData<
 		>
 }[Exclude<TCustomType[number], string>["id"]];
 
-type BlogDocumentDataSlicesSlice = CtaSlice | HeroSlice | BlogPreviewCardSlice
+type BlogDocumentDataSlicesSlice = CtaSlice | HeroSlice
 
 /**
  * Content for blog documents
@@ -106,7 +106,7 @@ interface BlogDocumentData {
  */
 export type BlogDocument<Lang extends string = string> = prismic.PrismicDocumentWithoutUID<Simplify<BlogDocumentData>, "blog", Lang>;
 
-type ContentDocumentDataSlicesSlice = CtaSlice | BlogPreviewCardSlice | BlogPostSlice | PartnersContentSlice | ContentSlice | HeroSlice | TopicSlice | GallerySlice
+type ContentDocumentDataSlicesSlice = CtaSlice | ContentSlice | HeroSlice | TopicSlice | GallerySlice
 
 /**
  * Content for Content documents
@@ -226,7 +226,7 @@ interface DemoDocumentData {
  */
 export type DemoDocument<Lang extends string = string> = prismic.PrismicDocumentWithoutUID<Simplify<DemoDocumentData>, "demo", Lang>;
 
-type GalleryDocumentDataSlicesSlice = GallerySlice
+type GalleryDocumentDataSlicesSlice = GallerySlice | HeroSlice
 
 /**
  * Content for Gallery documents
@@ -286,7 +286,7 @@ interface GalleryDocumentData {
  */
 export type GalleryDocument<Lang extends string = string> = prismic.PrismicDocumentWithoutUID<Simplify<GalleryDocumentData>, "gallery", Lang>;
 
-type HomePageDocumentDataSlicesSlice = ClientCarouselSlice | TestimonialsSlice | ContentSlice | PartnersCarouselSlice | FaqSlice | CtaSlice | MilestonesSlice | PropertiesSlice | RecentSlice | AboutSlice | HeroSlice
+type HomePageDocumentDataSlicesSlice = TestimonialsSlice | ContentSlice | PartnersCarouselSlice | FaqSlice | CtaSlice | MilestonesSlice | PropertiesSlice | RecentSlice | AboutSlice | HeroSlice
 
 /**
  * Content for home page documents
@@ -357,7 +357,7 @@ interface HomePageDocumentData {
  */
 export type HomePageDocument<Lang extends string = string> = prismic.PrismicDocumentWithoutUID<Simplify<HomePageDocumentData>, "home_page", Lang>;
 
-type PageDocumentDataSlicesSlice = PartnersContentSlice | PartnersCarouselSlice | RecentSlice | CtaSlice | FaqSlice | PropertiesSlice | MilestonesSlice | AboutSlice | HeroSlice | PromoBannerSlice | TestimonialsSlice
+type PageDocumentDataSlicesSlice = PartnersCarouselSlice | RecentSlice | CtaSlice | FaqSlice | PropertiesSlice | MilestonesSlice | AboutSlice | HeroSlice | PromoBannerSlice | TestimonialsSlice
 
 /**
  * Content for page documents
@@ -417,7 +417,67 @@ interface PageDocumentData {
  */
 export type PageDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<PageDocumentData>, "page", Lang>;
 
-type ProjectsDocumentDataSlicesSlice = ClientCarouselSlice | PropertiesSlice | HeroSlice | FaqSlice | RecentSlice | PartnersCarouselSlice
+type ProductDeckDocumentDataSlicesSlice = ProductDeckSlice
+
+/**
+ * Content for Product Deck documents
+ */
+interface ProductDeckDocumentData {
+	/**
+	 * Slice Zone field in *Product Deck*
+	 *
+	 * - **Field Type**: Slice Zone
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: product_deck.slices[]
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/slices
+	 */
+	slices: prismic.SliceZone<ProductDeckDocumentDataSlicesSlice>;/**
+	 * Meta Title field in *Product Deck*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: A title of the page used for social media and search engines
+	 * - **API ID Path**: product_deck.meta_title
+	 * - **Tab**: SEO & Metadata
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	meta_title: prismic.KeyTextField;
+	
+	/**
+	 * Meta Description field in *Product Deck*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: A brief summary of the page
+	 * - **API ID Path**: product_deck.meta_description
+	 * - **Tab**: SEO & Metadata
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	meta_description: prismic.KeyTextField;
+	
+	/**
+	 * Meta Image field in *Product Deck*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: product_deck.meta_image
+	 * - **Tab**: SEO & Metadata
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	meta_image: prismic.ImageField<never>;
+}
+
+/**
+ * Product Deck document from Prismic
+ *
+ * - **API ID**: `product_deck`
+ * - **Repeatable**: `true`
+ * - **Documentation**: https://prismic.io/docs/content-modeling
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type ProductDeckDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<ProductDeckDocumentData>, "product_deck", Lang>;
+
+type ProjectsDocumentDataSlicesSlice = PropertiesSlice | HeroSlice | FaqSlice | RecentSlice | PartnersCarouselSlice
 
 /**
  * Content for services documents
@@ -814,7 +874,7 @@ interface SubjectDocumentData {
  */
 export type SubjectDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<SubjectDocumentData>, "subject", Lang>;
 
-export type AllDocumentTypes = BlogDocument | ContentDocument | DemoDocument | GalleryDocument | HomePageDocument | PageDocument | ProjectsDocument | PropertiesDocument | SettingsDocument | SubjectDocument;
+export type AllDocumentTypes = BlogDocument | ContentDocument | DemoDocument | GalleryDocument | HomePageDocument | PageDocument | ProductDeckDocument | ProjectsDocument | PropertiesDocument | SettingsDocument | SubjectDocument;
 
 /**
  * Primary content in *About → Default → Primary*
@@ -957,330 +1017,6 @@ type AboutSliceVariation = AboutSliceDefault | AboutSliceAlternate
  * - **Documentation**: https://prismic.io/docs/slices
  */
 export type AboutSlice = prismic.SharedSlice<"about", AboutSliceVariation>;
-
-/**
- * Item in *BlogPost → Default → Primary → Button Group*
- */
-export interface BlogPostSliceDefaultPrimaryButtonGroupItem {
-	/**
-	 * Button link field in *BlogPost → Default → Primary → Button Group*
-	 *
-	 * - **Field Type**: Link
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: blog_post.default.primary.button_group[].button_link
-	 * - **Documentation**: https://prismic.io/docs/fields/link
-	 */
-	button_link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
-	
-	/**
-	 * Button label  field in *BlogPost → Default → Primary → Button Group*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: blog_post.default.primary.button_group[].button_label
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	button_label: prismic.KeyTextField;
-}
-
-/**
- * Primary content in *BlogPost → Default → Primary*
- */
-export interface BlogPostSliceDefaultPrimary {
-	/**
-	 * Blog image  field in *BlogPost → Default → Primary*
-	 *
-	 * - **Field Type**: Image
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: blog_post.default.primary.blog_image
-	 * - **Documentation**: https://prismic.io/docs/fields/image
-	 */
-	blog_image: prismic.ImageField<never>;
-	
-	/**
-	 * Blog heading  field in *BlogPost → Default → Primary*
-	 *
-	 * - **Field Type**: Rich Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: blog_post.default.primary.blog_heading
-	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
-	 */
-	blog_heading: prismic.RichTextField;
-	
-	/**
-	 * Blog content  field in *BlogPost → Default → Primary*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: blog_post.default.primary.blog_content
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	blog_content: prismic.KeyTextField;
-	
-	/**
-	 * sub heading field in *BlogPost → Default → Primary*
-	 *
-	 * - **Field Type**: Rich Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: blog_post.default.primary.sub_heading
-	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
-	 */
-	sub_heading: prismic.RichTextField;
-	
-	/**
-	 * Sub heading content  field in *BlogPost → Default → Primary*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: blog_post.default.primary.sub_heading_content
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	sub_heading_content: prismic.KeyTextField;
-	
-	/**
-	 * Button Group field in *BlogPost → Default → Primary*
-	 *
-	 * - **Field Type**: Group
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: blog_post.default.primary.button_group[]
-	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
-	 */
-	button_group: prismic.GroupField<Simplify<BlogPostSliceDefaultPrimaryButtonGroupItem>>;
-}
-
-/**
- * Default variation for BlogPost Slice
- *
- * - **API ID**: `default`
- * - **Description**: Default
- * - **Documentation**: https://prismic.io/docs/slices
- */
-export type BlogPostSliceDefault = prismic.SharedSliceVariation<"default", Simplify<BlogPostSliceDefaultPrimary>, never>;
-
-/**
- * Slice variation for *BlogPost*
- */
-type BlogPostSliceVariation = BlogPostSliceDefault
-
-/**
- * BlogPost Shared Slice
- *
- * - **API ID**: `blog_post`
- * - **Description**: BlogPost
- * - **Documentation**: https://prismic.io/docs/slices
- */
-export type BlogPostSlice = prismic.SharedSlice<"blog_post", BlogPostSliceVariation>;
-
-/**
- * Item in *BlogPreviewCard → Default → Primary → Blog Group*
- */
-export interface BlogPreviewCardSliceDefaultPrimaryBlogGroupItem {
-	/**
-	 * Blog image  field in *BlogPreviewCard → Default → Primary → Blog Group*
-	 *
-	 * - **Field Type**: Image
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: blog_preview_card.default.primary.blog_group[].blog_image
-	 * - **Documentation**: https://prismic.io/docs/fields/image
-	 */
-	blog_image: prismic.ImageField<never>;
-	
-	/**
-	 * Blog heading field in *BlogPreviewCard → Default → Primary → Blog Group*
-	 *
-	 * - **Field Type**: Rich Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: blog_preview_card.default.primary.blog_group[].blog_heading
-	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
-	 */
-	blog_heading: prismic.RichTextField;
-	
-	/**
-	 * Blog Caption field in *BlogPreviewCard → Default → Primary → Blog Group*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: blog_preview_card.default.primary.blog_group[].blog_caption
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	blog_caption: prismic.KeyTextField;
-	
-	/**
-	 * Blog text field in *BlogPreviewCard → Default → Primary → Blog Group*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: blog_preview_card.default.primary.blog_group[].blog_text
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	blog_text: prismic.KeyTextField;
-	
-	/**
-	 * Blog link field in *BlogPreviewCard → Default → Primary → Blog Group*
-	 *
-	 * - **Field Type**: Link
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: blog_preview_card.default.primary.blog_group[].blog_label
-	 * - **Documentation**: https://prismic.io/docs/fields/link
-	 */
-	blog_label: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
-}
-
-/**
- * Primary content in *BlogPreviewCard → Default → Primary*
- */
-export interface BlogPreviewCardSliceDefaultPrimary {
-	/**
-	 * Blog Group field in *BlogPreviewCard → Default → Primary*
-	 *
-	 * - **Field Type**: Group
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: blog_preview_card.default.primary.blog_group[]
-	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
-	 */
-	blog_group: prismic.GroupField<Simplify<BlogPreviewCardSliceDefaultPrimaryBlogGroupItem>>;
-}
-
-/**
- * Default variation for BlogPreviewCard Slice
- *
- * - **API ID**: `default`
- * - **Description**: Default
- * - **Documentation**: https://prismic.io/docs/slices
- */
-export type BlogPreviewCardSliceDefault = prismic.SharedSliceVariation<"default", Simplify<BlogPreviewCardSliceDefaultPrimary>, never>;
-
-/**
- * Slice variation for *BlogPreviewCard*
- */
-type BlogPreviewCardSliceVariation = BlogPreviewCardSliceDefault
-
-/**
- * BlogPreviewCard Shared Slice
- *
- * - **API ID**: `blog_preview_card`
- * - **Description**: BlogPreviewCard
- * - **Documentation**: https://prismic.io/docs/slices
- */
-export type BlogPreviewCardSlice = prismic.SharedSlice<"blog_preview_card", BlogPreviewCardSliceVariation>;
-
-/**
- * Item in *ClientCarousel → Default → Primary → client_button*
- */
-export interface ClientCarouselSliceDefaultPrimaryClientButtonItem {
-	/**
-	 * client_label field in *ClientCarousel → Default → Primary → client_button*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: client_carousel.default.primary.client_button[].client_label
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	client_label: prismic.KeyTextField;
-	
-	/**
-	 * client_link field in *ClientCarousel → Default → Primary → client_button*
-	 *
-	 * - **Field Type**: Link
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: client_carousel.default.primary.client_button[].client_link
-	 * - **Documentation**: https://prismic.io/docs/fields/link
-	 */
-	client_link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
-}
-
-/**
- * Item in *ClientCarousel → Default → Primary → client_group*
- */
-export interface ClientCarouselSliceDefaultPrimaryClientGroupItem {
-	/**
-	 * client_img field in *ClientCarousel → Default → Primary → client_group*
-	 *
-	 * - **Field Type**: Image
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: client_carousel.default.primary.client_group[].client_img
-	 * - **Documentation**: https://prismic.io/docs/fields/image
-	 */
-	client_img: prismic.ImageField<never>;
-	
-	/**
-	 * client_name  field in *ClientCarousel → Default → Primary → client_group*
-	 *
-	 * - **Field Type**: Rich Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: client_carousel.default.primary.client_group[].client_name
-	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
-	 */
-	client_name: prismic.RichTextField;
-}
-
-/**
- * Primary content in *ClientCarousel → Default → Primary*
- */
-export interface ClientCarouselSliceDefaultPrimary {
-	/**
-	 * clients_heading field in *ClientCarousel → Default → Primary*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: client_carousel.default.primary.clients_heading
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	clients_heading: prismic.KeyTextField;
-	
-	/**
-	 * client_paragraph field in *ClientCarousel → Default → Primary*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: client_carousel.default.primary.client_paragraph
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	client_paragraph: prismic.KeyTextField;
-	
-	/**
-	 * client_button field in *ClientCarousel → Default → Primary*
-	 *
-	 * - **Field Type**: Group
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: client_carousel.default.primary.client_button[]
-	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
-	 */
-	client_button: prismic.GroupField<Simplify<ClientCarouselSliceDefaultPrimaryClientButtonItem>>;
-	
-	/**
-	 * client_group field in *ClientCarousel → Default → Primary*
-	 *
-	 * - **Field Type**: Group
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: client_carousel.default.primary.client_group[]
-	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
-	 */
-	client_group: prismic.GroupField<Simplify<ClientCarouselSliceDefaultPrimaryClientGroupItem>>;
-}
-
-/**
- * Default variation for ClientCarousel Slice
- *
- * - **API ID**: `default`
- * - **Description**: Default
- * - **Documentation**: https://prismic.io/docs/slices
- */
-export type ClientCarouselSliceDefault = prismic.SharedSliceVariation<"default", Simplify<ClientCarouselSliceDefaultPrimary>, never>;
-
-/**
- * Slice variation for *ClientCarousel*
- */
-type ClientCarouselSliceVariation = ClientCarouselSliceDefault
-
-/**
- * ClientCarousel Shared Slice
- *
- * - **API ID**: `client_carousel`
- * - **Description**: ClientCarousel
- * - **Documentation**: https://prismic.io/docs/slices
- */
-export type ClientCarouselSlice = prismic.SharedSlice<"client_carousel", ClientCarouselSliceVariation>;
 
 /**
  * Item in *Metrics → Default → Primary → overview*
@@ -2164,217 +1900,112 @@ type PartnersCarouselSliceVariation = PartnersCarouselSliceDefault
 export type PartnersCarouselSlice = prismic.SharedSlice<"partners_carousel", PartnersCarouselSliceVariation>;
 
 /**
- * Item in *PartnersContent → Default → Primary → Button*
+ * Item in *ProductDeck → Default → Primary → Product Deck Image*
  */
-export interface PartnersContentSliceDefaultPrimaryButtonItem {
+export interface ProductDeckSliceDefaultPrimaryProductDeckImageItem {
 	/**
-	 * Button Label field in *PartnersContent → Default → Primary → Button*
+	 * Product Deck Image Display field in *ProductDeck → Default → Primary → Product Deck Image*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: product_deck.default.primary.product_deck_image[].product_deck_image_display
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	product_deck_image_display: prismic.ImageField<never>;
+}
+
+/**
+ * Item in *ProductDeck → Default → Primary → Product Button*
+ */
+export interface ProductDeckSliceDefaultPrimaryProductButtonItem {
+	/**
+	 * Project Label field in *ProductDeck → Default → Primary → Product Button*
 	 *
 	 * - **Field Type**: Text
 	 * - **Placeholder**: *None*
-	 * - **API ID Path**: partners_content.default.primary.button[].button_label
+	 * - **API ID Path**: product_deck.default.primary.product_button[].project_label
 	 * - **Documentation**: https://prismic.io/docs/fields/text
 	 */
-	button_label: prismic.KeyTextField;
+	project_label: prismic.KeyTextField;
 	
 	/**
-	 * Button Link field in *PartnersContent → Default → Primary → Button*
+	 * Project Link field in *ProductDeck → Default → Primary → Product Button*
 	 *
 	 * - **Field Type**: Link
 	 * - **Placeholder**: *None*
-	 * - **API ID Path**: partners_content.default.primary.button[].button_link
+	 * - **API ID Path**: product_deck.default.primary.product_button[].project_link
 	 * - **Documentation**: https://prismic.io/docs/fields/link
 	 */
-	button_link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+	project_link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
 }
 
 /**
- * Item in *PartnersContent → Default → Primary → Partner Variant Content*
+ * Primary content in *ProductDeck → Default → Primary*
  */
-export interface PartnersContentSliceDefaultPrimaryPartnerVariantContentItem {
+export interface ProductDeckSliceDefaultPrimary {
 	/**
-	 * Variant Image field in *PartnersContent → Default → Primary → Partner Variant Content*
+	 * Product Heading field in *ProductDeck → Default → Primary*
 	 *
-	 * - **Field Type**: Image
+	 * - **Field Type**: Rich Text
 	 * - **Placeholder**: *None*
-	 * - **API ID Path**: partners_content.default.primary.partner_variant_content[].variant_image
-	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 * - **API ID Path**: product_deck.default.primary.product_heading
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
 	 */
-	variant_image: prismic.ImageField<never>;
+	product_heading: prismic.RichTextField;
 	
 	/**
-	 * Variant Heading  field in *PartnersContent → Default → Primary → Partner Variant Content*
+	 * Product Paragraph field in *ProductDeck → Default → Primary*
 	 *
-	 * - **Field Type**: Text
+	 * - **Field Type**: Rich Text
 	 * - **Placeholder**: *None*
-	 * - **API ID Path**: partners_content.default.primary.partner_variant_content[].variant_heading
-	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 * - **API ID Path**: product_deck.default.primary.product_paragraph
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
 	 */
-	variant_heading: prismic.KeyTextField;
+	product_paragraph: prismic.RichTextField;
 	
 	/**
-	 * Variant Content  field in *PartnersContent → Default → Primary → Partner Variant Content*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: partners_content.default.primary.partner_variant_content[].variant_content
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	variant_content: prismic.KeyTextField;
-}
-
-/**
- * Item in *PartnersContent → Default → Primary → Partner_Content *
- */
-export interface PartnersContentSliceDefaultPrimaryPartnerContentItem {
-	/**
-	 * Partner Image field in *PartnersContent → Default → Primary → Partner_Content *
-	 *
-	 * - **Field Type**: Image
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: partners_content.default.primary.partner_content[].partner_image
-	 * - **Documentation**: https://prismic.io/docs/fields/image
-	 */
-	partner_image: prismic.ImageField<never>;
-	
-	/**
-	 * Partner Heading field in *PartnersContent → Default → Primary → Partner_Content *
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: partners_content.default.primary.partner_content[].partner_heading
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	partner_heading: prismic.KeyTextField;
-	
-	/**
-	 * Partner Content  field in *PartnersContent → Default → Primary → Partner_Content *
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: partners_content.default.primary.partner_content[].partner_content
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	partner_content: prismic.KeyTextField;
-	
-	/**
-	 * Partner Link field in *PartnersContent → Default → Primary → Partner_Content *
-	 *
-	 * - **Field Type**: Link
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: partners_content.default.primary.partner_content[].partner_link
-	 * - **Documentation**: https://prismic.io/docs/fields/link
-	 */
-	partner_link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
-	
-	/**
-	 * Partner Label field in *PartnersContent → Default → Primary → Partner_Content *
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: partners_content.default.primary.partner_content[].partner_label
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	partner_label: prismic.KeyTextField;
-}
-
-/**
- * Primary content in *PartnersContent → Default → Primary*
- */
-export interface PartnersContentSliceDefaultPrimary {
-	/**
-	 * partner_img  field in *PartnersContent → Default → Primary*
-	 *
-	 * - **Field Type**: Image
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: partners_content.default.primary.partner_img
-	 * - **Documentation**: https://prismic.io/docs/fields/image
-	 */
-	partner_img: prismic.ImageField<never>;
-	
-	/**
-	 * title field in *PartnersContent → Default → Primary*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: partners_content.default.primary.title
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	title: prismic.KeyTextField;
-	
-	/**
-	 * content  field in *PartnersContent → Default → Primary*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: partners_content.default.primary.content
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	content: prismic.KeyTextField;
-	
-	/**
-	 * Button field in *PartnersContent → Default → Primary*
+	 * Product Deck Image field in *ProductDeck → Default → Primary*
 	 *
 	 * - **Field Type**: Group
 	 * - **Placeholder**: *None*
-	 * - **API ID Path**: partners_content.default.primary.button[]
+	 * - **API ID Path**: product_deck.default.primary.product_deck_image[]
 	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
 	 */
-	button: prismic.GroupField<Simplify<PartnersContentSliceDefaultPrimaryButtonItem>>;
+	product_deck_image: prismic.GroupField<Simplify<ProductDeckSliceDefaultPrimaryProductDeckImageItem>>;
 	
 	/**
-	 * Reason_Caption field in *PartnersContent → Default → Primary*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: partners_content.default.primary.reason_caption
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	reason_caption: prismic.KeyTextField;
-	
-	/**
-	 * Partner Variant Content field in *PartnersContent → Default → Primary*
+	 * Product Button field in *ProductDeck → Default → Primary*
 	 *
 	 * - **Field Type**: Group
 	 * - **Placeholder**: *None*
-	 * - **API ID Path**: partners_content.default.primary.partner_variant_content[]
+	 * - **API ID Path**: product_deck.default.primary.product_button[]
 	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
 	 */
-	partner_variant_content: prismic.GroupField<Simplify<PartnersContentSliceDefaultPrimaryPartnerVariantContentItem>>;
-	
-	/**
-	 * Partner_Content  field in *PartnersContent → Default → Primary*
-	 *
-	 * - **Field Type**: Group
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: partners_content.default.primary.partner_content[]
-	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
-	 */
-	partner_content: prismic.GroupField<Simplify<PartnersContentSliceDefaultPrimaryPartnerContentItem>>;
+	product_button: prismic.GroupField<Simplify<ProductDeckSliceDefaultPrimaryProductButtonItem>>;
 }
 
 /**
- * Default variation for PartnersContent Slice
+ * Default variation for ProductDeck Slice
  *
  * - **API ID**: `default`
  * - **Description**: Default
  * - **Documentation**: https://prismic.io/docs/slices
  */
-export type PartnersContentSliceDefault = prismic.SharedSliceVariation<"default", Simplify<PartnersContentSliceDefaultPrimary>, never>;
+export type ProductDeckSliceDefault = prismic.SharedSliceVariation<"default", Simplify<ProductDeckSliceDefaultPrimary>, never>;
 
 /**
- * Slice variation for *PartnersContent*
+ * Slice variation for *ProductDeck*
  */
-type PartnersContentSliceVariation = PartnersContentSliceDefault
+type ProductDeckSliceVariation = ProductDeckSliceDefault
 
 /**
- * PartnersContent Shared Slice
+ * ProductDeck Shared Slice
  *
- * - **API ID**: `partners_content`
- * - **Description**: PartnersContent
+ * - **API ID**: `product_deck`
+ * - **Description**: ProductDeck
  * - **Documentation**: https://prismic.io/docs/slices
  */
-export type PartnersContentSlice = prismic.SharedSlice<"partners_content", PartnersContentSliceVariation>;
+export type ProductDeckSlice = prismic.SharedSlice<"product_deck", ProductDeckSliceVariation>;
 
 /**
  * Primary content in *PromoBanner → Default → Primary*
@@ -2964,6 +2595,9 @@ declare module "@prismicio/client" {
 			PageDocument,
 			PageDocumentData,
 			PageDocumentDataSlicesSlice,
+			ProductDeckDocument,
+			ProductDeckDocumentData,
+			ProductDeckDocumentDataSlicesSlice,
 			ProjectsDocument,
 			ProjectsDocumentData,
 			ProjectsDocumentDataSlicesSlice,
@@ -2987,22 +2621,6 @@ declare module "@prismicio/client" {
 			AboutSliceVariation,
 			AboutSliceDefault,
 			AboutSliceAlternate,
-			BlogPostSlice,
-			BlogPostSliceDefaultPrimaryButtonGroupItem,
-			BlogPostSliceDefaultPrimary,
-			BlogPostSliceVariation,
-			BlogPostSliceDefault,
-			BlogPreviewCardSlice,
-			BlogPreviewCardSliceDefaultPrimaryBlogGroupItem,
-			BlogPreviewCardSliceDefaultPrimary,
-			BlogPreviewCardSliceVariation,
-			BlogPreviewCardSliceDefault,
-			ClientCarouselSlice,
-			ClientCarouselSliceDefaultPrimaryClientButtonItem,
-			ClientCarouselSliceDefaultPrimaryClientGroupItem,
-			ClientCarouselSliceDefaultPrimary,
-			ClientCarouselSliceVariation,
-			ClientCarouselSliceDefault,
 			ContentSlice,
 			ContentSliceDefaultPrimaryOverviewItem,
 			ContentSliceDefaultPrimaryGalleryImgItem,
@@ -3048,13 +2666,12 @@ declare module "@prismicio/client" {
 			PartnersCarouselSliceDefaultPrimary,
 			PartnersCarouselSliceVariation,
 			PartnersCarouselSliceDefault,
-			PartnersContentSlice,
-			PartnersContentSliceDefaultPrimaryButtonItem,
-			PartnersContentSliceDefaultPrimaryPartnerVariantContentItem,
-			PartnersContentSliceDefaultPrimaryPartnerContentItem,
-			PartnersContentSliceDefaultPrimary,
-			PartnersContentSliceVariation,
-			PartnersContentSliceDefault,
+			ProductDeckSlice,
+			ProductDeckSliceDefaultPrimaryProductDeckImageItem,
+			ProductDeckSliceDefaultPrimaryProductButtonItem,
+			ProductDeckSliceDefaultPrimary,
+			ProductDeckSliceVariation,
+			ProductDeckSliceDefault,
 			PromoBannerSlice,
 			PromoBannerSliceDefaultPrimary,
 			PromoBannerSliceVariation,
