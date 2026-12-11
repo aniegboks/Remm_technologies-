@@ -8,6 +8,9 @@
           "choices": {
             "gallery": {
               "type": "SharedSlice"
+            },
+            "hero": {
+              "type": "SharedSlice"
             }
           }
         },
